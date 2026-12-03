@@ -14,4 +14,4 @@ Resume/      # downloadable resume (PDF)
 
 To preview locally, serve the folder with any static server, for example `python -m http.server 8000`, and open <http://localhost:8000>.
 
-The code for the projects featured on the site lives in [machineLearning](https://github.com/brunohlopez/machineLearning).
+Each project featured on the site has its own repo; [machineLearning](https://github.com/brunohlopez/machineLearning) is the index of all of them.
