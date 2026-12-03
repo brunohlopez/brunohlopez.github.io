@@ -361,7 +361,7 @@ h2 {
 .specs dt { color: var(--mist); font-size: 14.5px; }
 .specs dd { margin: 0; font-size: 15.5px; line-height: 1.45; }
 
-.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+.minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
 .mini { background: var(--night2); padding: clamp(24px, 3vw, 38px); border-radius: 200px 200px 6px 6px / 90px 90px 6px 6px; padding-top: clamp(44px, 5vw, 70px); }
 .mini p { margin: 0 0 14px; max-width: 32em; }
 .mini .mini-stack { font-size: 14px; color: var(--mist); font-variant-numeric: tabular-nums; }
