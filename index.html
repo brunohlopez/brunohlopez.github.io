@@ -156,36 +156,27 @@
                 </div>
             </article>
 
-            <div class="minis">
-                <article class="mini has-media">
-                    <video class="mini-media" muted loop playsinline autoplay preload="metadata" width="800" height="520"
+            <article class="proj">
+                <a class="proj-media" href="https://brunohlopez.github.io/sentinel-drop/" target="_blank" rel="noopener" aria-label="Open Sentinel Drop">
+                    <span class="arch"><video class="drop-clip" muted loop playsinline autoplay preload="metadata" width="800" height="520"
                         poster="video/drop-wadi-as-sirhan.jpg" src="video/drop-wadi-as-sirhan.mp4"
-                        aria-label="A GIF made with Sentinel Drop: ten passes over center-pivot farms in Wadi As-Sirhan, Saudi Arabia, from September to October 2026"></video>
+                        aria-label="A GIF made with Sentinel Drop: ten passes over center-pivot farms in Wadi As-Sirhan, Saudi Arabia, from September to October 2026"></video></span>
+                </a>
+                <div class="proj-info">
                     <h3>Sentinel Drop</h3>
                     <p>
                         The Flyover's hands-on sibling. Land somewhere, step through its recent passes, mix your own bands,
                         plot one pixel across all twelve, turn the passes into a GIF, or play guess-where-you-are.
                     </p>
-                    <p class="mini-stack">JavaScript, OpenLayers, geotiff.js, WebGL</p>
+                    <dl class="specs">
+                        <div><dt>Data</dt><dd>Up to ten recent clear Sentinel-2 passes over any spot</dd></div>
+                        <div><dt>Tools</dt><dd>Custom band mixes, a 12-band spectral probe, pass GIFs, a guessing game</dd></div>
+                        <div><dt>Stack</dt><dd>JavaScript, OpenLayers, geotiff.js, WebGL</dd></div>
+                    </dl>
                     <a class="go" href="https://brunohlopez.github.io/sentinel-drop/" target="_blank" rel="noopener">Try it</a>&nbsp;&nbsp;
                     <a class="go" href="https://github.com/brunohlopez/sentinel-drop" target="_blank" rel="noopener">View code on GitHub</a>
-                </article>
-
-                <article class="mini">
-                    <div class="dw" aria-label="The nine Dynamic World land cover classes the app charts">
-                        <span style="--c:#419bdf">Water</span><span style="--c:#397d49">Trees</span><span style="--c:#88b053">Grass</span>
-                        <span style="--c:#7a87c6">Flooded vegetation</span><span style="--c:#e49635">Crops</span><span style="--c:#dfc35a">Shrub and scrub</span>
-                        <span style="--c:#c4281b">Built</span><span style="--c:#a59b8f">Bare</span><span style="--c:#b39fe1">Snow and ice</span>
-                    </div>
-                    <h3>Land cover time series</h3>
-                    <p>
-                        A Streamlit app where you draw an area, browse the individual Sentinel-2 and Landsat scenes over it,
-                        and chart how Dynamic World land cover changes through time.
-                    </p>
-                    <p class="mini-stack">Python, Streamlit, Google Earth Engine</p>
-                    <a class="go" href="https://github.com/brunohlopez/landcover-timeseries" target="_blank" rel="noopener">View code on GitHub</a>
-                </article>
-            </div>
+                </div>
+            </article>
         </div>
     </section>
 

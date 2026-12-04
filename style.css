@@ -333,9 +333,9 @@ h2 {
     border-radius: 999px 999px 0 0;
     background: var(--night2);
 }
-.arch img, .arch video { display: block; width: 100%; height: auto; transition: filter .3s; }
+.arch img, .arch video, .drop-clip { display: block; width: 100%; height: auto; transition: filter .3s; }
 .proj-media:hover .arch img { filter: brightness(1.1) saturate(1.1); }
-.proj h3, .mini h3 {
+.proj h3 {
     margin: 0 0 12px;
     font-family: var(--display); font-stretch: 125%;
     font-weight: 800;
@@ -357,10 +357,6 @@ h2 {
 .specs dt { color: var(--mist); font-size: 14.5px; }
 .specs dd { margin: 0; font-size: 15.5px; line-height: 1.45; }
 
-.minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
-.mini { background: var(--night2); padding: clamp(24px, 3vw, 38px); border-radius: 200px 200px 6px 6px / 90px 90px 6px 6px; padding-top: clamp(44px, 5vw, 70px); }
-.mini p { margin: 0 0 14px; max-width: 32em; }
-.mini .mini-stack { font-size: 14px; color: var(--mist); font-variant-numeric: tabular-nums; }
 .tag {
     display: inline-block;
     vertical-align: middle;
@@ -586,7 +582,7 @@ h2 {
         .intro-grid, .spectra-grid, .about-grid { grid-template-columns: 1fr; }
     .proj, .proj.flip { grid-template-columns: 1fr; }
     .proj.flip .proj-media { order: 0; }
-    .papers, .minis { grid-template-columns: 1fr; }
+    .papers { grid-template-columns: 1fr; }
     .snaps { max-width: 560px; }
 }
 
@@ -618,7 +614,6 @@ h2 {
     .role-meta { display: flex; gap: 14px; flex-wrap: wrap; }
     .role-meta .role-geo { margin-top: 0; }
     .tools > div, .specs > div { grid-template-columns: 1fr; gap: 2px; }
-    .mini { border-radius: 120px 120px 6px 6px / 60px 60px 6px 6px; }
     .snap-arch { width: 88%; }
 }
 .proj-media.live, .proj-media.live .arch { border-radius: 14px; }
@@ -633,14 +628,6 @@ h2 {
 #fly-media:not(.live) .arch video { aspect-ratio: 4 / 5; object-fit: cover; }
 .play { bottom: 22%; }
 
-/* project minis with media sit the picture inside the arch */
-.minis { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
-.mini.has-media { padding-top: 0; overflow: hidden; }
-.mini-media { display: block; width: calc(100% + 2 * clamp(24px, 3vw, 38px)); max-width: none; height: auto; aspect-ratio: 800 / 520; object-fit: cover;
-    margin: 0 calc(-1 * clamp(24px, 3vw, 38px)) clamp(20px, 2.4vw, 28px); background: var(--night); }
-.dw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 clamp(20px, 2.4vw, 28px); }
-.dw span { display: flex; align-items: flex-end; min-height: 52px; padding: 6px 8px; border-radius: 4px; background: var(--c); color: #0b1026; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
-.dw span:nth-child(1), .dw span:nth-child(2), .dw span:nth-child(4), .dw span:nth-child(7) { color: #f2f5fb; }
 
 /* very wide screens: the hills are tall, so lift the name clear of them */
 @media (min-aspect-ratio: 2 / 1) and (min-width: 821px) {
