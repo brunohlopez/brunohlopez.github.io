@@ -114,7 +114,9 @@
 
             <article class="proj">
                 <div class="proj-media" id="fly-media">
-                    <span class="arch"><img src="images/flyover-atacama.jpg" width="1050" height="600" loading="lazy" alt="A frame from the Sentinel Flyover: lithium brine evaporation ponds in turquoise and yellow on the Salar de Atacama, Chile"></span>
+                    <span class="arch"><video id="fly-clip" muted loop playsinline autoplay preload="metadata" width="600" height="750"
+                        poster="video/flyover-male-atoll.jpg" src="video/flyover-male-atoll.mp4"
+                        aria-label="A clip recorded with the Sentinel Flyover"></video></span>
                     <button class="play" id="fly-play" type="button">Play it here</button>
                 </div>
                 <div class="proj-info">
@@ -155,7 +157,10 @@
             </article>
 
             <div class="minis">
-                <article class="mini">
+                <article class="mini has-media">
+                    <video class="mini-media" muted loop playsinline autoplay preload="metadata" width="800" height="520"
+                        poster="video/drop-wadi-as-sirhan.jpg" src="video/drop-wadi-as-sirhan.mp4"
+                        aria-label="A GIF made with Sentinel Drop: ten passes over center-pivot farms in Wadi As-Sirhan, Saudi Arabia, from September to October 2026"></video>
                     <h3>Sentinel Drop</h3>
                     <p>
                         The Flyover's hands-on sibling. Land somewhere, step through its recent passes, mix your own bands,
@@ -167,16 +172,11 @@
                 </article>
 
                 <article class="mini">
-                    <h3>AVIRIS-NG hyperspectral</h3>
-                    <p>
-                        A Streamlit app for NASA's airborne hyperspectral flights: browse the flight-line catalog, pull the
-                        ~422-band spectrum at any pixel and map burn scars. It grew out of my work at Orbital Sidekick.
-                    </p>
-                    <p class="mini-stack">Python, Streamlit, rasterio, GDAL</p>
-                    <a class="go" href="https://github.com/brunohlopez/aviris-hyperspectral" target="_blank" rel="noopener">View code on GitHub</a>
-                </article>
-
-                <article class="mini">
+                    <div class="dw" aria-label="The nine Dynamic World land cover classes the app charts">
+                        <span style="--c:#419bdf">Water</span><span style="--c:#397d49">Trees</span><span style="--c:#88b053">Grass</span>
+                        <span style="--c:#7a87c6">Flooded vegetation</span><span style="--c:#e49635">Crops</span><span style="--c:#dfc35a">Shrub and scrub</span>
+                        <span style="--c:#c4281b">Built</span><span style="--c:#a59b8f">Bare</span><span style="--c:#b39fe1">Snow and ice</span>
+                    </div>
                     <h3>Land cover time series</h3>
                     <p>
                         A Streamlit app where you draw an area, browse the individual Sentinel-2 and Landsat scenes over it,

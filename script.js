@@ -749,6 +749,15 @@
     }
     initStars();
 
+    /* ------------------------------------------ a random Flyover clip in its card */
+    var clip = document.getElementById('fly-clip');
+    if (clip) {
+        var CLIPS = ['male-atoll', 'almeria', 'dallol'], pick = CLIPS[Math.floor(Math.random() * CLIPS.length)];
+        clip.poster = 'video/flyover-' + pick + '.jpg'; clip.src = 'video/flyover-' + pick + '.mp4';
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); }
+        else { var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+
     /* ---------------------------------------------- the Flyover, played in its card */
     var flyBtn = document.getElementById('fly-play');
     if (flyBtn) flyBtn.addEventListener('click', function () {
