@@ -1,8 +1,9 @@
 // What happens here:
 // 1. The moon in the hero is a live Sentinel-2 map that flies between places from my research.
 // 2. The bezel around it gets its tick marks, and the sky drifts a little as you scroll.
-// 3. The "Why more than three colors" chart is interactive.
-// 4. The top bar gets a background after the hero, and the nav highlights the section you're in.
+// 3. The Satellites chart, the duck curve and the solar anomaly demo are interactive.
+// 4. The Sentinel Flyover card can play the real thing in place.
+// 5. The top bar gets a background after the hero, and the nav highlights the section you're in.
 
 (function () {
     'use strict';
@@ -74,6 +75,9 @@
         { name: 'San Francisco Bay Area',
           note: 'Home, and where PG&E, Tesla, Orbital Sidekick and Intersect Power put me to work.',
           center: [-122.15, 37.65], zoom: 9.6 },
+        { name: 'Topaz Solar Farm, Carrizo Plain',
+          note: 'About 9 million panels on 550 MW. Plants like this one, and the grid they feed, are most of my energy work.',
+          center: [-120.05, 35.38], zoom: 11.6 },
         { name: 'Gulf of Alaska',
           note: 'Three Argo floats plus satellite chlorophyll: when do phytoplankton blooms start? My MBARI summer.',
           center: [-146.5, 58.6], zoom: 5.2 },
@@ -583,4 +587,93 @@
         generate(); build();
     }
     initSignal();
+
+    /* ------------------------------------------------------------ duck curve
+       Made-up hourly shapes, loosely like a spring day in California (GW). Batteries charge on a smooth
+       curve between 9:00 and 15:00 and give the same energy back between 16:00 and 22:00, peaking at the chosen power. */
+    function initDuck() {
+        var svg = document.getElementById('duck-svg');
+        var sSol = document.getElementById('duck-solar'), sBat = document.getElementById('duck-batt');
+        if (!svg || !sSol || !sBat) return;
+        var NS = 'http://www.w3.org/2000/svg';
+        var W = 720, H = 320, L = 56, R = 12, T = 16, B = 28, STEP = 0.25, N = 24 / STEP + 1;
+        var out = document.getElementById('duck-readout');
+        function demand(h) {
+            var base = 21.5 + 2.2 * Math.exp(-Math.pow((h - 8) / 1.8, 2)) + 1.2 * Math.sin(Math.PI * (h - 5) / 14);
+            return base + 6.2 * Math.exp(-Math.pow((h - 19.3) / 2.1, 2)) - 2.4 * Math.exp(-Math.pow((h - 3.5) / 2.2, 2));
+        }
+        function solarShape(h) { return h < 6.3 || h > 19.3 ? 0 : Math.pow(Math.sin(Math.PI * (h - 6.3) / 13), 1.35) * 0.82; }
+        function X(h) { return L + h / 24 * (W - L - R); }
+        function Y(v) { return T + (1 - (v + 5) / 45) * (H - T - B); }
+        function el(name, attrs, parent) {
+            var n = document.createElementNS(NS, name);
+            for (var k in attrs) n.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(n);
+            return n;
+        }
+        [-5, 0, 10, 20, 30, 40].forEach(function (g) {
+            el('line', { x1: L, x2: W - R, y1: Y(g), y2: Y(g), 'class': 'grid' }, svg);
+            el('text', { x: L - 8, y: Y(g) + 4, 'text-anchor': 'end' }, svg).textContent = g + (g === 40 ? ' GW' : '');
+        });
+        [0, 6, 12, 18, 24].forEach(function (h) {
+            el('text', { x: X(h), y: H - 8, 'text-anchor': h === 0 ? 'start' : h === 24 ? 'end' : 'middle' }, svg).textContent =
+                h === 0 || h === 24 ? 'midnight' : h === 12 ? 'noon' : (h === 6 ? '6 am' : '6 pm');
+        });
+        var ramp = el('rect', { 'class': 'ramp', y: T, height: H - T - B }, svg);
+        var sun = el('path', { 'class': 'sun' }, svg);
+        var batt = el('path', { 'class': 'batt' }, svg);
+        var dem = el('path', { 'class': 'demand' }, svg);
+        var net = el('path', { 'class': 'net' }, svg);
+        function line(f) { var d = ''; for (var i = 0; i < N; i++) { var h = i * STEP; d += (i ? ' L' : 'M') + X(h).toFixed(1) + ',' + Y(f(h)).toFixed(1); } return d; }
+        function update() {
+            var cap = +sSol.value, bat = +sBat.value;
+            document.getElementById('duck-solar-v').textContent = cap + ' GW';
+            document.getElementById('duck-batt-v').textContent = bat + ' GW';
+            var bump = function (h, a) { return h > a && h < a + 6 ? Math.pow(Math.sin(Math.PI * (h - a) / 6), 2) : 0; };
+            var battAt = function (h) { return bat * (bump(h, 9) - bump(h, 16)); };
+            var netAt = function (h) { return demand(h) - cap * solarShape(h) + battAt(h); };
+            dem.setAttribute('d', line(demand));
+            net.setAttribute('d', line(netAt));
+            var up = line(demand), down = '';
+            for (var i = N - 1; i >= 0; i--) { var h = i * STEP; down += ' L' + X(h).toFixed(1) + ',' + Y(demand(h) - cap * solarShape(h)).toFixed(1); }
+            sun.setAttribute('d', up + down + ' Z');
+            var bd = '';
+            [[9, 15], [16, 22]].forEach(function (w) {
+                if (!bat) return;
+                var top = '', bot = '';
+                for (var h = w[0]; h <= w[1] + 1e-9; h += STEP) {
+                    var a = demand(h) - cap * solarShape(h);
+                    top += (top ? ' L' : 'M') + X(h).toFixed(1) + ',' + Y(a).toFixed(1);
+                    bot = ' L' + X(h).toFixed(1) + ',' + Y(a + battAt(h)).toFixed(1) + bot;
+                }
+                bd += top + bot + ' Z ';
+            });
+            batt.setAttribute('d', bd);
+            // the steepest three-hour climb in the afternoon and evening
+            var best = 0, at = 15;
+            for (var h0 = 12; h0 <= 19; h0 += STEP) { var dlt = netAt(h0 + 3) - netAt(h0); if (dlt > best) { best = dlt; at = h0; } }
+            ramp.setAttribute('x', X(at)); ramp.setAttribute('width', X(at + 3) - X(at));
+            var low = Infinity; for (var j = 0; j < N; j++) low = Math.min(low, netAt(j * STEP));
+            out.innerHTML = 'Lowest net load <b>' + low.toFixed(1) + ' GW</b>, steepest evening ramp <b>' + best.toFixed(1) + ' GW in 3 hours</b>' +
+                (low < 4 ? '. Midday net load this low means solar gets curtailed or exported.' : bat >= 6 && best < 9 ? '. The batteries are doing real work.' : '.');
+        }
+        sSol.addEventListener('input', update); sBat.addEventListener('input', update);
+        update();
+    }
+    initDuck();
+
+    /* ---------------------------------------------- the Flyover, played in its card */
+    var flyBtn = document.getElementById('fly-play');
+    if (flyBtn) flyBtn.addEventListener('click', function () {
+        var media = document.getElementById('fly-media'), arch = media.querySelector('.arch');
+        var f = document.createElement('iframe');
+        f.src = 'https://brunohlopez.github.io/sentinel-flyover/';
+        f.title = 'Sentinel Flyover, running live';
+        f.allow = 'fullscreen';
+        arch.textContent = ''; arch.appendChild(f);
+        media.classList.add('live');
+        var full = document.createElement('a');
+        full.className = 'go'; full.style.marginLeft = '14px'; full.href = f.src; full.target = '_blank'; full.rel = 'noopener'; full.textContent = 'Open full screen';
+        media.parentNode.querySelector('.proj-info').appendChild(full);
+    });
 })();
