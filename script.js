@@ -759,8 +759,5 @@
         f.allow = 'fullscreen';
         arch.textContent = ''; arch.appendChild(f);
         media.classList.add('live');
-        var full = document.createElement('a');
-        full.className = 'go'; full.style.marginLeft = '14px'; full.href = f.src; full.target = '_blank'; full.rel = 'noopener'; full.textContent = 'Open full screen';
-        media.parentNode.querySelector('.proj-info').appendChild(full);
     });
 })();
