@@ -4,6 +4,7 @@
 // 3. The Satellites chart, the duck curve and the solar anomaly demo are interactive.
 // 4. The Sentinel Flyover card can play the real thing in place.
 // 5. The top bar gets a background after the hero, and the nav highlights the section you're in.
+// 6. The page below the hero sits under a starfield that drifts as you scroll.
 
 (function () {
     'use strict';
@@ -661,6 +662,92 @@
         update();
     }
     initDuck();
+
+    /* ------------------------------------------------------------ night sky
+       A fixed canvas behind the page below the hero. Three depths of stars drift at different speeds as you
+       scroll, some twinkle, now and then one shoots across, and the stars near the pointer join up like a
+       constellation. With reduced motion it is drawn once and left still. */
+    function initStars() {
+        var cv = document.getElementById('stars');
+        if (!cv || !cv.getContext) return;
+        var ctx = cv.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var stars = [], W = 0, H = 0, dpr = 1, mx = -1e4, my = -1e4, shoot = null, nextShoot = 0, last = 0;
+        var TINTS = ['232,236,245', '232,236,245', '232,236,245', '190,214,255', '255,226,180'];
+        function build() {
+            dpr = Math.min(2, window.devicePixelRatio || 1);
+            W = innerWidth; H = innerHeight;
+            cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+            var n = Math.round(W * H / 3200);
+            stars = [];
+            for (var i = 0; i < n; i++) {
+                var depth = Math.random();                                   // 0 far and faint, 1 near and bright
+                stars.push({
+                    x: Math.random() * W, y: Math.random() * H * 3, z: 0.15 + depth * 0.55,
+                    r: 0.35 + Math.pow(depth, 2.2) * 1.35, a: 0.25 + depth * 0.6,
+                    tw: Math.random() < 0.22 ? 0.6 + Math.random() * 2.2 : 0, ph: Math.random() * 6.3,
+                    c: TINTS[(Math.random() * TINTS.length) | 0],
+                });
+            }
+        }
+        function pos(st, sy) {
+            var y = (st.y - sy * st.z) % (H * 3);
+            if (y < 0) y += H * 3;
+            return y - H;                                                    // stars live on a band three screens tall
+        }
+        function draw(t) {
+            var sy = window.scrollY || 0;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+            var near = [];
+            for (var i = 0; i < stars.length; i++) {
+                var st = stars[i], y = pos(st, sy);
+                if (y < -4 || y > H + 4) continue;
+                var a = st.a * (st.tw && !still ? 0.55 + 0.45 * Math.sin(t / 1000 * st.tw + st.ph) : 1);
+                var d = Math.hypot(st.x - mx, y - my);
+                if (d < 170) { a = Math.min(1, a + (1 - d / 170) * 0.6); if (st.r > 0.7) near.push([st.x, y, d]); }
+                ctx.fillStyle = 'rgba(' + st.c + ',' + a.toFixed(3) + ')';
+                ctx.beginPath(); ctx.arc(st.x, y, st.r, 0, 6.2832); ctx.fill();
+            }
+            if (near.length > 1) {                                           // join the nearest bright stars
+                near.sort(function (p, q) { return p[2] - q[2]; });
+                near = near.slice(0, 7);
+                ctx.lineWidth = 0.7;
+                for (var k = 1; k < near.length; k++) {
+                    var p0 = near[k - 1], p1 = near[k];
+                    ctx.strokeStyle = 'rgba(232,236,245,' + (0.32 * (1 - p1[2] / 170)).toFixed(3) + ')';
+                    ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+                }
+            }
+            if (shoot) {
+                var u = (t - shoot.t0) / shoot.ms;
+                if (u >= 1) shoot = null;
+                else {
+                    var hx = shoot.x + shoot.dx * u, hy = shoot.y + shoot.dy * u, fade = Math.sin(Math.PI * u);
+                    var g = ctx.createLinearGradient(hx, hy, hx - shoot.dx * 0.22, hy - shoot.dy * 0.22);
+                    g.addColorStop(0, 'rgba(255,255,255,' + (0.9 * fade).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+                    ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - shoot.dx * 0.22, hy - shoot.dy * 0.22); ctx.stroke();
+                }
+            }
+        }
+        function frame(t) {
+            requestAnimationFrame(frame);
+            if (document.hidden || t - last < 33) return;                    // about 30 frames a second is plenty
+            last = t;
+            if (!shoot && t > nextShoot) {
+                if (nextShoot) shoot = { x: W * (0.15 + Math.random() * 0.7), y: H * Math.random() * 0.45, dx: (Math.random() < 0.5 ? -1 : 1) * (220 + Math.random() * 260), dy: 120 + Math.random() * 140, t0: t, ms: 900 };
+                nextShoot = t + 9000 + Math.random() * 14000;
+            }
+            draw(t);
+        }
+        build();
+        addEventListener('resize', function () { build(); if (still) draw(0); });
+        if (still) { draw(0); addEventListener('scroll', function () { draw(0); }, { passive: true }); return; }
+        addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+        document.addEventListener('pointerleave', function () { mx = my = -1e4; });
+        requestAnimationFrame(frame);
+    }
+    initStars();
 
     /* ---------------------------------------------- the Flyover, played in its card */
     var flyBtn = document.getElementById('fly-play');
