@@ -758,6 +758,20 @@
         else { var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
     }
 
+    /* ------------------------------- loops play only while on screen (saves data and CPU) */
+    var loops = document.querySelectorAll('video.loop');
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (loops.length && 'IntersectionObserver' in window && !still) {
+        loops.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+                else e.target.pause();
+            });
+        }, { rootMargin: '120px 0px' });
+        loops.forEach(function (v) { io.observe(v); });
+    }
+
     /* ---------------------------------------------- the Flyover, played in its card */
     var flyBtn = document.getElementById('fly-play');
     if (flyBtn) flyBtn.addEventListener('click', function () {

@@ -633,3 +633,31 @@ h2 {
 @media (min-aspect-ratio: 2 / 1) and (min-width: 821px) {
     .name { bottom: calc(var(--rh) * 0.68); }
 }
+
+/* hyperspectral and methane cards: tall arch windows like the Flyover's */
+.proj-media.tall { max-width: 470px; justify-self: center; width: 100%; }
+.proj-media.tall .arch img, .proj-media.tall .arch video { aspect-ratio: 4 / 5; object-fit: cover; }
+.proj-media.tall:hover .arch video { filter: brightness(1.08) saturate(1.08); }
+
+/* the six AVIRIS Flyover films */
+.films { margin: calc(-1 * clamp(24px, 4vw, 60px)) 0 clamp(56px, 8vw, 110px); }
+.films-title {
+    margin: 0 0 18px;
+    font-family: var(--display); font-stretch: 125%;
+    font-weight: 800; font-size: clamp(19px, 1.6vw, 23px); letter-spacing: -0.02em;
+}
+.film-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+.film-grid figure { margin: 0; }
+.film-grid video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 0 0; background: var(--night2); }
+.film-grid figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--mist); }
+.film-grid figcaption b { display: block; color: var(--pale); font-size: 15px; margin-bottom: 2px; }
+@media (max-width: 1000px) { .film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; } }
+@media (max-width: 520px) { .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* a still figure beside the spectra copy */
+.fig-still { margin: 0; justify-self: center; max-width: 520px; width: 100%; }
+.fig-still img { display: block; width: 100%; height: auto; border-radius: 6px; }
+/* a figure with its own text: shown whole in a plain frame, not cut into an arch */
+.proj-media.plain { border-radius: 8px; border: 1px solid rgba(142, 197, 240, 0.5); padding: 10px; }
+.proj-media.plain .arch { border-radius: 4px; }
+.proj-media.plain .arch img { object-fit: contain; }

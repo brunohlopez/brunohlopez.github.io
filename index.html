@@ -113,6 +113,68 @@
             <p class="block-sub">Things I built on my own time. All the code is on GitHub, and the Sentinel tools run in your browser.</p>
 
             <article class="proj">
+                <a class="proj-media tall" href="https://github.com/brunohlopez/hyperspectral-crops" target="_blank" rel="noopener" aria-label="Hyperspectral crops project on GitHub">
+                    <span class="arch"><video class="loop" muted loop playsinline autoplay preload="metadata" width="600" height="750"
+                        poster="video/aviris-reel.jpg" src="video/aviris-reel.mp4"
+                        aria-label="Highlights from the AVIRIS Flyover films: the Mosquito Fire in shortwave infrared, Central Valley farm fields and the model's crop calls"></video></span>
+                </a>
+                <div class="proj-info">
+                    <h3>Hyperspectral crops</h3>
+                    <p>
+                        I cut California's statewide crop map out of NASA AVIRIS-NG flight lines, where every pixel is a
+                        425-band spectrum from 380 to 2,510 nm, a few meters across. A 1D-CNN trained on the spectra names the
+                        crop on 86% of 2018 fields it never trained on, scored per field. AVIRIS Flyover, a browser app that
+                        flies along each line, recorded the films below.
+                    </p>
+                    <dl class="specs">
+                        <div><dt>Data</dt><dd>NASA AVIRIS-NG L2 reflectance, California DWR / Land IQ crop maps (2014–2024)</dd></div>
+                        <div><dt>Model</dt><dd>1D-CNN in PyTorch: 86.0% of unseen 2018 fields, 73.5% on an unseen 2022 flight</dd></div>
+                        <div><dt>Stack</dt><dd>Python, PyTorch, scikit-learn, rasterio, geopandas, JavaScript</dd></div>
+                    </dl>
+                    <a class="go" href="https://github.com/brunohlopez/hyperspectral-crops" target="_blank" rel="noopener">View code on GitHub</a>
+                </div>
+            </article>
+
+            <div class="films" aria-label="Six films recorded with AVIRIS Flyover">
+                <h3 class="films-title">Six films from AVIRIS Flyover</h3>
+                <ul class="film-grid">
+                    <li><figure><video class="loop" muted loop playsinline autoplay preload="none" width="360" height="450" poster="video/aviris-tulare.jpg" src="video/aviris-tulare.mp4" aria-label="Walkthrough film clip"></video>
+                        <figcaption><b>Walkthrough</b> Tulare County, 2018. Ten views of one line, from true color to leaf water and the model's crop.</figcaption></figure></li>
+                    <li><figure><video class="loop" muted loop playsinline autoplay preload="none" width="360" height="450" poster="video/aviris-merced.jpg" src="video/aviris-merced.mp4" aria-label="Right and wrong film clip"></video>
+                        <figcaption><b>Right and wrong</b> Merced County, 2018. The CNN against the crop map, field by field: 314 of 347 fields right.</figcaption></figure></li>
+                    <li><figure><video class="loop" muted loop playsinline autoplay preload="none" width="360" height="450" poster="video/aviris-ripon.jpg" src="video/aviris-ripon.mp4" aria-label="Same fields film clip"></video>
+                        <figcaption><b>Same fields</b> Ripon, 2018 and 2022. 18 of 64 fields changed crop; the model matches 47 of 79 fields in 2022.</figcaption></figure></li>
+                    <li><figure><video class="loop" muted loop playsinline autoplay preload="none" width="360" height="450" poster="video/aviris-los-alamos.jpg" src="video/aviris-los-alamos.mp4" aria-label="Time-lapse film clip"></video>
+                        <figcaption><b>Time-lapse</b> Los Alamos, 14 flights in 2022. Mean NDVI falls from 0.62 to 0.19 as the grass dries.</figcaption></figure></li>
+                    <li><figure><video class="loop" muted loop playsinline autoplay preload="none" width="360" height="450" poster="video/aviris-cave-fire.jpg" src="video/aviris-cave-fire.mp4" aria-label="Burn scars film clip"></video>
+                        <figcaption><b>Burn scars</b> Santa Barbara, 2019 and 2020. The Cave Fire's burn ratio drops 0.23 inside its perimeter.</figcaption></figure></li>
+                    <li><figure><video class="loop" muted loop playsinline autoplay preload="none" width="360" height="450" poster="video/aviris-mosquito-fire.jpg" src="video/aviris-mosquito-fire.mp4" aria-label="Wildfire film clip"></video>
+                        <figcaption><b>Wildfire</b> Mosquito Fire, 2022. Shortwave infrared sees through the smoke, and 34 ha of pixels glow at 2,430 nm.</figcaption></figure></li>
+                </ul>
+            </div>
+
+            <article class="proj flip">
+                <a class="proj-media tall plain" href="https://github.com/brunohlopez/hyperspectral-crops#methane-check" target="_blank" rel="noopener" aria-label="Methane check on GitHub">
+                    <span class="arch"><img src="images/methane-plume.jpg" width="1000" height="1250" loading="lazy" alt="Covered dairy waste lagoons near Corcoran in true color, JPL's published methane map, and this filter's map, which finds the same plume"></span>
+                </a>
+                <div class="proj-info">
+                    <h3>Methane check</h3>
+                    <p>
+                        A cluster-tuned matched filter that asks the same flight lines whether they show methane plumes. On the
+                        farm lines, the strongest hits were all surfaces: pond liners, roofs, solar panels, roads. On JPL's
+                        benchmark flight over dairy lagoons near Corcoran, its strongest candidate lies 52 m from the center
+                        of JPL's plume, and the two maps correlate at 0.58 pixel by pixel.
+                    </p>
+                    <dl class="specs">
+                        <div><dt>Data</dt><dd>41 AVIRIS-NG flight lines, plus JPL's AVIRIS-NG methane benchmark</dd></div>
+                        <div><dt>Method</dt><dd>Matched filter with a background for each of 8 surface classes, methane absorption from mag1c</dd></div>
+                        <div><dt>Stack</dt><dd>Python, NumPy, SciPy</dd></div>
+                    </dl>
+                    <a class="go" href="https://github.com/brunohlopez/hyperspectral-crops#methane-check" target="_blank" rel="noopener">View code on GitHub</a>
+                </div>
+            </article>
+
+            <article class="proj">
                 <div class="proj-media" id="fly-media">
                     <span class="arch"><video id="fly-clip" muted loop playsinline autoplay preload="metadata" width="600" height="750"
                         poster="video/flyover-male-atoll.jpg" src="video/flyover-male-atoll.mp4"
@@ -275,6 +337,20 @@
                     <div class="chart-legend" id="chart-legend"></div>
                     <svg id="chart-svg" viewBox="0 0 720 380" role="img" aria-label="Reflectance by wavelength for vegetation, water and bare soil, with Sentinel-2 bands marked"></svg>
                     <figcaption id="chart-readout">Move over the chart to read a band.</figcaption>
+                </figure>
+            </div>
+
+            <div class="spectra-grid demo-gap">
+                <div class="spectra-copy">
+                    <h3 class="demo-title">Real spectra: six crops</h3>
+                    <p>
+                        Measured with AVIRIS-NG over 2,330 California fields in 2018. Almonds, walnuts and cherries reflect
+                        within 1 percentage point of each other in visible light, but up to 5.3 points apart in the near infrared.
+                    </p>
+                    <p class="fine">Each field counts once: the median of its green pixels, then each crop's median across its fields.</p>
+                </div>
+                <figure class="fig-still">
+                    <img src="images/crop-fingerprints.jpg" width="1000" height="1250" loading="lazy" alt="Six crops' spectra against their average, from 400 to 2,450 nm: almonds, walnuts, pistachios, cherries, grapes and cotton, each drawn above or below the six-crop average">
                 </figure>
             </div>
         </div>
