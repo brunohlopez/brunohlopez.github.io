@@ -128,9 +128,10 @@
                     </p>
                     <dl class="specs">
                         <div><dt>Data</dt><dd>NASA AVIRIS-NG L2 reflectance, California DWR / Land IQ crop maps (2014–2024)</dd></div>
-                        <div><dt>Model</dt><dd>1D-CNN in PyTorch: 86.0% of unseen 2018 fields, 73.5% on an unseen 2022 flight</dd></div>
+                        <div><dt>Model</dt><dd>1D-CNN in PyTorch: 86.0% of unseen 2018 fields, 55.1% on two 2022 flights kept out of its design</dd></div>
                         <div><dt>Stack</dt><dd>Python, PyTorch, scikit-learn, rasterio, geopandas, JavaScript</dd></div>
                     </dl>
+                    <a class="go" href="papers/aviris-ng-crops.pdf" target="_blank" rel="noopener">Read the paper</a>&nbsp;&nbsp;
                     <a class="go" href="https://github.com/brunohlopez/hyperspectral-crops" target="_blank" rel="noopener">View code on GitHub</a>
                 </div>
             </article>
@@ -344,8 +345,8 @@
                 <div class="spectra-copy">
                     <h3 class="demo-title">Real spectra: six crops</h3>
                     <p>
-                        Measured with AVIRIS-NG over 2,330 California fields in 2018. Almonds, walnuts and cherries reflect
-                        within 1 percentage point of each other in visible light, but up to 5.3 points apart in the near infrared.
+                        Measured with AVIRIS-NG over 2,323 California fields in 2018. Almonds, walnuts and cherries reflect
+                        within 1 percentage point of each other in visible light, but up to 4.1 points apart in the near infrared.
                     </p>
                     <p class="fine">Each field counts once: the median of its green pixels, then each crop's median across its fields.</p>
                 </div>
@@ -455,9 +456,17 @@
     <section class="block" id="research">
         <div class="wrap">
             <h2>Research</h2>
-            <p class="block-sub">Papers and posters from my Stanford, UC Santa Cruz and MBARI days.</p>
+            <p class="block-sub">My latest preprint, plus papers and posters from my Stanford, UC Santa Cruz and MBARI days.</p>
 
             <div class="papers">
+                <article class="paper wide">
+                    <p class="venue">Preprint, December 2026 (not peer reviewed)</p>
+                    <h3>Generalization of crop classification from AVIRIS-NG imaging spectroscopy in California across fields, areas and product versions</h3>
+                    <p>How well can a model name crops from NASA's airborne spectrometer in places and years it hasn't seen? It got 87.7% of unseen fields right and 64.3% in new areas, and far less on 2022 flights that NASA processed differently. The paper shows what changed in the files and how far retraining helps.</p>
+                    <a class="go" href="papers/aviris-ng-crops.pdf" target="_blank" rel="noopener">Read the paper</a>&nbsp;&nbsp;
+                    <a class="go" href="https://github.com/brunohlopez/hyperspectral-crops" target="_blank" rel="noopener">View code on GitHub</a>
+                </article>
+
                 <article class="paper">
                     <p class="venue">Global Change Biology</p>
                     <h3>Recent cover crop adoption is associated with small maize and soybean yield losses in the United States</h3>

@@ -499,6 +499,7 @@ h2 {
 
 /* ---------- research ---------- */
 .papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+.paper.wide { grid-column: 1 / -1; }
 .paper { background: var(--night2); padding: clamp(22px, 3vw, 34px); border-top: 3px solid var(--sky); }
 .venue { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--sky); }
 .paper h3 { margin: 0 0 12px; font-family: var(--text); font-stretch: 100%; font-weight: 700; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.25; letter-spacing: -0.01em; }
